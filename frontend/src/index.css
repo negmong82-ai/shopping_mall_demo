@@ -1,0 +1,1320 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+:root {
+  --primary-yellow: #FACC15;
+  --dark-bg: #000000;
+  --light-bg: #F8F8F8;
+  --text-main: #111111;
+  --text-muted: #666666;
+  --white: #FFFFFF;
+  --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  --container-width: 1400px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans KR', sans-serif;
+  background-color: var(--white);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1, h2, h3 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* Navbar */
+nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  padding: 1.5rem 4rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.logo span {
+  color: var(--primary-yellow);
+}
+
+.nav-links {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--primary-yellow);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.btn-auth {
+  padding: 0.55rem 1.2rem;
+  border: 1.5px solid var(--text-main);
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.btn-auth:hover {
+  background-color: var(--text-main);
+  color: var(--white);
+}
+
+.btn-cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: var(--transition);
+  padding: 0.3rem;
+}
+
+.btn-cart:hover {
+  color: var(--primary-yellow);
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: var(--primary-yellow);
+  color: var(--dark-bg);
+  font-size: 0.65rem;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hero Section */
+.hero {
+  height: 90vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 4rem;
+}
+
+.hero-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  mask-image: linear-gradient(to left, rgba(0,0,0,1) 70%, rgba(0,0,0,0));
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.hero-content h1 {
+  font-size: 5.5rem;
+  line-height: 0.9;
+  margin-bottom: 2rem;
+}
+
+.hero-content p {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  margin-bottom: 3rem;
+  max-width: 450px;
+}
+
+.btn-primary {
+  padding: 1.2rem 3rem;
+  background-color: var(--dark-bg);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: inline-block;
+  transition: var(--transition);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-yellow);
+  color: var(--dark-bg);
+  transform: scale(1.05);
+}
+
+/* Product Section */
+.section {
+  padding: 8rem 4rem;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+}
+
+.section-header h2 {
+  font-size: 3rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.product-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.product-image-wrapper {
+  aspect-ratio: 1 / 1.2;
+  overflow: hidden;
+  background: var(--light-bg);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.product-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.product-card:hover img {
+  transform: scale(1.08);
+}
+
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.product-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.product-price {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.badge {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: var(--primary-yellow);
+  padding: 0.4rem 1rem;
+  font-weight: 800;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  z-index: 10;
+}
+
+/* Customizer Banner */
+.custom-banner {
+  background: var(--dark-bg);
+  color: var(--white);
+  padding: 8rem 4rem;
+  display: flex;
+  align-items: center;
+  gap: 6rem;
+  overflow: hidden;
+}
+
+.custom-banner-content {
+  flex: 1;
+}
+
+.custom-banner-content h2 {
+  font-size: 4rem;
+  margin-bottom: 2rem;
+}
+
+.custom-banner-image {
+  flex: 1.2;
+  height: 600px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.custom-banner-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.highlight {
+  color: var(--primary-yellow);
+}
+
+/* Footer */
+footer {
+  padding: 6rem 4rem;
+  background: var(--light-bg);
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6rem;
+}
+
+.footer-brand h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 8rem;
+}
+
+.link-group h4 {
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.link-group ul {
+  list-style: none;
+}
+
+.link-group li {
+  margin-bottom: 0.8rem;
+}
+
+.link-group a {
+  text-decoration: none;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.link-group a:hover {
+  color: var(--text-main);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* ════════════════════════════════════════
+   햄버거 / 모바일 드로어
+   ════════════════════════════════════════ */
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--text-main);
+  transition: var(--transition);
+  transform-origin: center;
+}
+
+.hamburger.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+}
+
+.mobile-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 100%;
+  background: var(--white);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.mobile-drawer-close {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0.25rem;
+  line-height: 1;
+}
+
+.mobile-nav-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid #f0f0f0;
+}
+
+.mobile-nav-links li a {
+  display: block;
+  padding: 1.1rem 0;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  border-bottom: 1px solid #f0f0f0;
+  transition: var(--transition);
+}
+
+.mobile-nav-links li a:hover {
+  color: var(--primary-yellow);
+}
+
+.mobile-nav-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.mobile-nav-user {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-bottom: 0.5rem;
+}
+
+.mobile-nav-btn {
+  display: block;
+  text-align: center;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--dark-bg);
+  background: none;
+  color: var(--text-main);
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.mobile-nav-btn:hover {
+  background: var(--dark-bg);
+  color: var(--white);
+}
+
+.mobile-nav-btn--primary {
+  background: var(--primary-yellow);
+  border-color: var(--primary-yellow);
+  color: var(--dark-bg);
+}
+
+.mobile-nav-btn--primary:hover {
+  background: var(--dark-bg);
+  border-color: var(--dark-bg);
+  color: var(--white);
+}
+
+/* ════════════════════════════════════════
+   반응형 — 메인 페이지
+   ════════════════════════════════════════ */
+
+/* ── Tablet (≤1024px) ── */
+@media (max-width: 1024px) {
+  nav {
+    padding: 1.2rem 2rem;
+  }
+
+  .nav-links {
+    gap: 1.5rem;
+  }
+
+  .hero {
+    padding: 0 2rem;
+  }
+
+  .hero-content h1 {
+    font-size: 4rem;
+  }
+
+  .section {
+    padding: 5rem 2rem;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .custom-banner {
+    flex-direction: column;
+    gap: 3rem;
+    padding: 5rem 2rem;
+  }
+
+  .custom-banner-content h2 {
+    font-size: 3rem;
+  }
+
+  .custom-banner-image {
+    height: 400px;
+    width: 100%;
+    flex: none;
+  }
+
+  footer {
+    padding: 4rem 2rem;
+  }
+
+  .footer-links {
+    gap: 3rem;
+  }
+}
+
+/* ── Mobile (≤768px) ── */
+@media (max-width: 768px) {
+  /* Nav */
+  nav {
+    padding: 1rem 1.5rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-actions {
+    gap: 0.6rem;
+  }
+
+  /* 로그인/회원가입 버튼 모바일에서 숨기고 햄버거로 대체 */
+  .btn-auth {
+    display: none;
+  }
+
+  .nav-username {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobile-overlay {
+    display: block;
+  }
+
+  /* Hero */
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .hero-img {
+    width: 100%;
+    mask-image: linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,1) 100%);
+  }
+
+  .hero-content {
+    max-width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-content h1 {
+    font-size: 2.8rem;
+    line-height: 1;
+    margin-bottom: 1.2rem;
+    color: var(--white);
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    max-width: 100%;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .btn-primary {
+    padding: 1rem 2rem;
+    font-size: 0.9rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Product Section */
+  .section {
+    padding: 4rem 1.5rem;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .product-name {
+    font-size: 0.9rem;
+  }
+
+  .product-price {
+    font-size: 0.85rem;
+  }
+
+  /* Custom Banner */
+  .custom-banner {
+    padding: 4rem 1.5rem;
+    gap: 2.5rem;
+  }
+
+  .custom-banner-content h2 {
+    font-size: 2.2rem;
+  }
+
+  .custom-banner-image {
+    height: 280px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 3rem 1.5rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+}
+
+/* ── Small Mobile (≤375px) ── */
+@media (max-width: 375px) {
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .custom-banner-content h2 {
+    font-size: 1.8rem;
+  }
+}
+
+/* ════════════════════════════════════════
+   AUTH PAGES (로그인 / 회원가입)
+   ════════════════════════════════════════ */
+
+/* Header 추가 버튼 스타일 */
+.btn-auth-primary {
+  background-color: var(--primary-yellow);
+  color: var(--dark-bg) !important;
+  border-color: var(--primary-yellow) !important;
+}
+
+.btn-auth-primary:hover {
+  background-color: var(--dark-bg) !important;
+  color: var(--white) !important;
+  border-color: var(--dark-bg) !important;
+}
+
+.nav-username {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+button.btn-auth {
+  cursor: pointer;
+  background: none;
+  font-family: inherit;
+}
+
+/* 전체 레이아웃 */
+.auth-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* 회원가입: 뷰포트에 꼭 맞게 고정 */
+.auth-layout--register {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.auth-layout--register .auth-brand-panel {
+  height: 100vh;
+  min-height: unset;
+}
+
+.auth-layout--register .auth-form-panel {
+  height: 100vh;
+  padding: 2rem 3rem;
+}
+
+.auth-layout--register .auth-form-header {
+  margin-bottom: 1rem;
+}
+
+.auth-layout--register .auth-form-title {
+  font-size: 2rem;
+}
+
+.auth-layout--register .auth-form {
+  gap: 0.75rem;
+}
+
+.auth-layout--register .auth-field input {
+  padding: 0.65rem 1rem;
+}
+
+.auth-layout--register .auth-agreements {
+  padding: 0.9rem 1.2rem;
+  gap: 0.5rem;
+}
+
+.auth-layout--register .agreement-divider {
+  margin: 0.1rem 0;
+}
+
+.auth-layout--register .auth-submit-btn {
+  padding: 0.9rem;
+}
+
+.auth-layout--register .auth-footer-links {
+  margin-top: 1rem;
+}
+
+/* ── 왼쪽: 브랜드 패널 ── */
+.auth-brand-panel {
+  background: var(--dark-bg);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3rem 4rem 4rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.auth-brand-panel::before {
+  content: '';
+  position: absolute;
+  bottom: -120px;
+  left: -80px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: rgba(250, 204, 21, 0.06);
+  pointer-events: none;
+}
+
+.auth-brand-logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+  color: var(--white);
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.auth-brand-logo span {
+  color: var(--primary-yellow);
+}
+
+.auth-brand-copy {
+  z-index: 1;
+}
+
+.auth-brand-copy h2 {
+  font-size: 3.8rem;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+}
+
+.auth-brand-copy p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.8;
+}
+
+.auth-brand-accent {
+  width: 60px;
+  height: 4px;
+  background: var(--primary-yellow);
+  z-index: 1;
+}
+
+/* ── 오른쪽: 폼 패널 ── */
+.auth-form-panel {
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 3rem;
+  overflow-y: auto;
+}
+
+.auth-form-wrapper {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* 비밀번호 눈 아이콘 */
+.auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-input-wrap input {
+  padding-right: 2.8rem;
+}
+
+.auth-eye-btn {
+  position: absolute;
+  right: 0.9rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  padding: 0;
+  transition: var(--transition);
+}
+
+.auth-eye-btn:hover {
+  color: var(--text-main);
+}
+
+/* 폼 헤더 */
+.auth-form-header {
+  margin-bottom: 2rem;
+}
+
+.auth-form-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--primary-yellow);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.auth-form-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--dark-bg);
+  text-transform: uppercase;
+}
+
+/* 폼 필드 */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.auth-field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+}
+
+.auth-field input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid #e0e0e0;
+  background: var(--white);
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  outline: none;
+  transition: var(--transition);
+  border-radius: 0;
+  -webkit-appearance: none;
+}
+
+.auth-field input:focus {
+  border-color: var(--dark-bg);
+}
+
+.auth-field input::placeholder {
+  color: #bbb;
+}
+
+.auth-field input[readonly] {
+  background: var(--light-bg);
+  color: var(--text-muted);
+  cursor: default;
+}
+
+/* 우편번호 행 */
+.auth-field-row {
+  display: flex;
+  flex-direction: row;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+.auth-field-row .input-postcode {
+  flex: 1;
+}
+
+.btn-postcode {
+  padding: 0 1.2rem;
+  background: var(--dark-bg);
+  color: var(--white);
+  border: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.btn-postcode:hover {
+  background: var(--primary-yellow);
+  color: var(--dark-bg);
+}
+
+.auth-field-group-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+  padding-top: 0.5rem;
+  border-top: 1px solid #f0f0f0;
+  margin-top: 0.3rem;
+}
+
+.optional {
+  color: var(--text-muted);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.required {
+  color: var(--primary-yellow);
+}
+
+/* 약관 동의 */
+.auth-agreements {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.5rem;
+  border: 1.5px solid #e0e0e0;
+  background: var(--light-bg);
+}
+
+.agreement-divider {
+  height: 1px;
+  background: #e0e0e0;
+  margin: 0.2rem 0;
+}
+
+.agreement-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-main);
+  user-select: none;
+}
+
+/* 전체 동의 행: label 태그 자체가 클릭 영역 */
+.agreement-row.agreement-all {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* 체크박스 + 텍스트 묶음 (보기 링크가 있는 행에서 사용) */
+.agreement-row-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.agreement-row input[type='checkbox'],
+.agreement-row-inner input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--dark-bg);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* 보기 링크 */
+.agreement-view {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.agreement-view:hover {
+  color: var(--text-main);
+}
+
+/* 에러 / 성공 메시지 */
+.auth-error {
+  padding: 0.8rem 1rem;
+  background: #fff0f0;
+  border-left: 3px solid #e53e3e;
+  color: #c53030;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.auth-success {
+  padding: 0.8rem 1rem;
+  background: #f0fff4;
+  border-left: 3px solid var(--primary-yellow);
+  color: #276749;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* 제출/이전 버튼 */
+.auth-btn-row {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.auth-submit-btn {
+  flex: 1;
+  padding: 1.1rem;
+  background: var(--dark-bg);
+  color: var(--white);
+  border: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  background: var(--primary-yellow);
+  color: var(--dark-bg);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.auth-back-btn {
+  padding: 1.1rem 1.5rem;
+  background: transparent;
+  color: var(--text-main);
+  border: 1.5px solid #e0e0e0;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.auth-back-btn:hover {
+  border-color: var(--dark-bg);
+  background: var(--dark-bg);
+  color: var(--white);
+}
+
+/* 하단 링크 */
+.auth-footer-links {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.auth-switch-link {
+  color: var(--dark-bg);
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--primary-yellow);
+  padding-bottom: 1px;
+  transition: var(--transition);
+}
+
+.auth-switch-link:hover {
+  color: var(--primary-yellow);
+}
+
+/* ════════════════════════════════════════
+   반응형 — Auth 페이지 (로그인 / 회원가입)
+   ════════════════════════════════════════ */
+
+/* ── 태블릿: 1컬럼 전환 (≤900px) ── */
+@media (max-width: 900px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+    height: auto;
+  }
+
+  /* register도 900px 이하에서 scroll 허용 */
+  .auth-layout--register {
+    height: auto;
+    overflow: auto;
+  }
+
+  .auth-brand-panel,
+  .auth-layout--register .auth-brand-panel {
+    height: auto;
+    min-height: unset;
+    padding: 2.5rem 2rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .auth-brand-panel::before {
+    display: none;
+  }
+
+  .auth-brand-accent {
+    display: none;
+  }
+
+  .auth-brand-copy h2 {
+    font-size: 2.2rem;
+  }
+
+  .auth-form-panel,
+  .auth-layout--register .auth-form-panel {
+    height: auto;
+    padding: 3rem 2rem 4rem;
+    align-items: flex-start;
+  }
+
+  /* register 오버라이드 리셋 */
+  .auth-layout--register .auth-form-header {
+    margin-bottom: 2rem;
+  }
+
+  .auth-layout--register .auth-form-title {
+    font-size: 2.4rem;
+  }
+
+  .auth-layout--register .auth-form {
+    gap: 1.2rem;
+  }
+
+  .auth-layout--register .auth-field input {
+    padding: 0.9rem 1rem;
+  }
+
+  .auth-layout--register .auth-agreements {
+    padding: 1.5rem;
+    gap: 0.8rem;
+  }
+
+  .auth-layout--register .auth-submit-btn {
+    padding: 1.1rem;
+  }
+
+  .auth-layout--register .auth-footer-links {
+    margin-top: 2rem;
+  }
+}
+
+/* ── 모바일 (≤768px) ── */
+@media (max-width: 768px) {
+  .auth-brand-panel {
+    padding: 1.8rem 1.5rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .auth-brand-copy h2 {
+    font-size: 1.7rem;
+    margin-bottom: 0;
+  }
+
+  .auth-brand-copy p {
+    display: none;
+  }
+
+  .auth-form-panel {
+    padding: 2.5rem 1.5rem 3rem;
+  }
+
+  .auth-form-wrapper {
+    max-width: 100%;
+  }
+
+  .auth-form-title {
+    font-size: 2rem;
+  }
+}
+
+/* ── Small Mobile (≤480px) ── */
+@media (max-width: 480px) {
+  .auth-brand-panel {
+    padding: 1.5rem;
+  }
+
+  .auth-brand-copy h2 {
+    font-size: 1.4rem;
+  }
+
+  .auth-form-panel {
+    padding: 2rem 1.2rem 3rem;
+  }
+
+  .auth-form-title {
+    font-size: 1.7rem;
+  }
+
+  .auth-field input {
+    font-size: 0.9rem;
+  }
+}
