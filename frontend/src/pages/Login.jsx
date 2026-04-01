@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import axios from 'axios';
+import { loginApi } from '../api/auth';
+import AuthBrandPanel from '../components/AuthBrandPanel';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ export default function Login() {
     e.preventDefault();
     setLoading(true);
     try {
-      const { data } = await axios.post('http://localhost:5001/api/auth/login', form);
+      const { data } = await loginApi(form);
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
       navigate('/');
@@ -32,19 +33,11 @@ export default function Login() {
 
   return (
     <div className="auth-layout">
-      {/* 왼쪽 브랜드 패널 */}
-      <div className="auth-brand-panel">
-        <Link to="/" className="auth-brand-logo">
-          CUSTOM<span>LOOKS</span>
-        </Link>
-        <div className="auth-brand-copy">
-          <h2>당신의 스타일을<br /><span className="highlight">디자인하세요</span></h2>
-          <p>커스텀 룩스와 함께<br />나만의 패션을 완성하세요.</p>
-        </div>
-        <div className="auth-brand-accent" />
-      </div>
+      <AuthBrandPanel
+        headline={<>당신의 스타일을<br /><span className="highlight">디자인하세요</span></>}
+        subtext={<>커스텀 룩스와 함께<br />나만의 패션을 완성하세요.</>}
+      />
 
-      {/* 오른쪽 폼 패널 */}
       <div className="auth-form-panel">
         <div className="auth-form-wrapper">
           <div className="auth-form-header">

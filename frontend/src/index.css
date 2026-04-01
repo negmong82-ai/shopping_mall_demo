@@ -1318,3 +1318,62 @@ button.btn-auth {
     font-size: 0.9rem;
   }
 }
+
+/* ─── Utility classes (replaced inline styles) ───────────────────────── */
+
+/* Body — 신규 컬렉션 전체보기 링크 */
+.section-view-all {
+  font-weight: 700;
+  border-bottom: 2px solid var(--primary-yellow);
+  color: black;
+  text-decoration: none;
+}
+
+/* Body — custom-banner 설명 텍스트 */
+.custom-banner-desc {
+  font-size: 1.2rem;
+  margin-bottom: 2.5rem;
+  opacity: 0.8;
+}
+
+/* Body — custom-banner 버튼 (노란 배경) */
+.btn-primary--yellow {
+  background-color: var(--primary-yellow);
+  color: var(--dark-bg);
+}
+
+/* Body — 소셜 섹션 */
+.section--centered {
+  text-align: center;
+}
+
+.section-community-title {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.section-community-handle {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+/* Footer */
+.footer-logo {
+  font-size: 2rem;
+}
+
+.footer-tagline {
+  max-width: 300px;
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+}
+
+.footer-social-link {
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+.footer-social-link--mr {
+  margin-right: 1rem;
+}
+}

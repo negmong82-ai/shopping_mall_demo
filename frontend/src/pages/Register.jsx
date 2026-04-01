@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import { registerApi } from '../api/auth';
+import AuthBrandPanel from '../components/AuthBrandPanel';
 
 const INITIAL_FORM = {
   name: '',
@@ -82,7 +83,7 @@ export default function Register() {
     setLoading(true);
     try {
       const { passwordConfirm, ...payload } = form;
-      await axios.post('http://localhost:5001/api/auth/register', payload);
+      await registerApi(payload);
       navigate('/login', { state: { registered: true } });
     } catch (err) {
       setError(err.response?.data?.message || '회원가입 중 오류가 발생했습니다.');
@@ -93,19 +94,11 @@ export default function Register() {
 
   return (
     <div className="auth-layout auth-layout--register">
-      {/* 왼쪽 브랜드 패널 */}
-      <div className="auth-brand-panel">
-        <Link to="/" className="auth-brand-logo">
-          CUSTOM<span>LOOKS</span>
-        </Link>
-        <div className="auth-brand-copy">
-          <h2>새로운 스타일의<br /><span className="highlight">시작.</span></h2>
-          <p>지금 가입하고<br />나만의 커스텀 룩을 만들어 보세요.</p>
-        </div>
-        <div className="auth-brand-accent" />
-      </div>
+      <AuthBrandPanel
+        headline={<>새로운 스타일의<br /><span className="highlight">시작.</span></>}
+        subtext={<>지금 가입하고<br />나만의 커스텀 룩을 만들어 보세요.</>}
+      />
 
-      {/* 오른쪽 폼 패널 */}
       <div className="auth-form-panel">
         <div className="auth-form-wrapper">
           <div className="auth-form-header">
@@ -198,13 +191,13 @@ export default function Register() {
                 <a href="/privacy" target="_blank" rel="noreferrer" className="agreement-view">보기</a>
               </div>
 
-              <label className="agreement-row">
+              <div className="agreement-row">
                 <label className="agreement-row-inner">
                   <input type="checkbox" name="agreements.marketing"
                     checked={form.agreements.marketing} onChange={handleChange} />
                   <span>마케팅 정보 수신 동의 (선택)</span>
                 </label>
-              </label>
+              </div>
             </div>
 
             {error && <p className="auth-error">{error}</p>}

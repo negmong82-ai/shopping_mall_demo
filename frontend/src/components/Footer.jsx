@@ -1,12 +1,10 @@
-import React from 'react';
-
 function Footer() {
   return (
     <footer>
       <div className="footer-content">
         <div className="footer-brand">
-          <div className="logo" style={{fontSize: '2rem'}}>CUSTOM<span>LOOKS</span></div>
-          <p style={{maxWidth: '300px', color: 'var(--text-muted)', marginTop: '1.5rem'}}>
+          <div className="logo footer-logo">CUSTOM<span>LOOKS</span></div>
+          <p className="footer-tagline">
             2024년부터 이어온 완성도 높은 커스텀 어페럴. 당신의 스타일, 당신의 규칙입니다.
           </p>
         </div>
@@ -39,8 +37,8 @@ function Footer() {
       <div className="footer-bottom">
         <p>© 2024 CUSTOM LOOKS. All rights reserved.</p>
         <div className="socials">
-          <a href="#ig" style={{marginRight: '1rem', textDecoration: 'none', color: 'var(--text-muted)'}}>Instagram</a>
-          <a href="#tw" style={{textDecoration: 'none', color: 'var(--text-muted)'}}>TikTok</a>
+          <a href="#ig" className="footer-social-link footer-social-link--mr">Instagram</a>
+          <a href="#tw" className="footer-social-link">TikTok</a>
         </div>
       </div>
     </footer>

@@ -10,7 +10,7 @@ const PORT = process.env.PORT || 5001;
 
 // CORS 설정 (macOS 최적화 및 Preflight 에러 방지)
 app.use(cors({
-  origin: 'http://localhost:5173', // Vite default port
+  origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
