@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { loginApi } from '../api/auth';
 import AuthBrandPanel from '../components/AuthBrandPanel';
@@ -11,6 +11,13 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // 이미 로그인 상태면 메인으로 리디렉션
+  useEffect(() => {
+    if (sessionStorage.getItem('token')) {
+      navigate('/', { replace: true });
+    }
+  }, [navigate]);
+
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
     setError('');
@@ -21,8 +28,8 @@ export default function Login() {
     setLoading(true);
     try {
       const { data } = await loginApi(form);
-      localStorage.setItem('token', data.token);
-      localStorage.setItem('user', JSON.stringify(data.user));
+      sessionStorage.setItem('token', data.token);
+      sessionStorage.setItem('user', JSON.stringify(data.user));
       navigate('/');
     } catch (err) {
       setError(err.response?.data?.message || '로그인 중 오류가 발생했습니다.');
